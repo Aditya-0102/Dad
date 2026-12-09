@@ -12,11 +12,16 @@ export async function onRequest(context) {
         return context.next();
     }
 
-    if (
-        typeof context.env.SESSION_SECRET !== "string" ||
-        context.env.SESSION_SECRET.length < 32
-    ) {
-        return new Response("Login is not configured.", { status: 500 });
+    if (typeof context.env.SESSION_SECRET !== "string") {
+        return new Response("Missing the SESSION_SECRET production secret.", {
+            status: 500
+        });
+    }
+
+    if (context.env.SESSION_SECRET.length < 32) {
+        return new Response("SESSION_SECRET must be at least 32 characters.", {
+            status: 500
+        });
     }
 
     const cookieHeader = context.request.headers.get("Cookie") || "";

@@ -2,25 +2,35 @@
 import { createSession } from "../_session.js";
 
 export async function onRequestPost({ request, env }) {
-    if (
-        typeof env.SITE_PASSWORD !== "string" ||
-        env.SITE_PASSWORD.length === 0 ||
-        typeof env.SESSION_SECRET !== "string" ||
-        env.SESSION_SECRET.length < 32
-    ) {
-        return new Response("Login is not configured.", { status: 500 });
+    if (typeof env.SITE_PASSWORD !== "string" || env.SITE_PASSWORD.length === 0) {
+        return new Response("Missing the SITE_PASSWORD production secret.", {
+            status: 500
+        });
+    }
+
+    if (typeof env.SESSION_SECRET !== "string") {
+        return new Response("Missing the SESSION_SECRET production secret.", {
+            status: 500
+        });
+    }
+
+    if (env.SESSION_SECRET.length < 32) {
+        return new Response("SESSION_SECRET must be at least 32 characters.", {
+            status: 500
+        });
     }
 
     const form = await request.formData();
     const password = form.get("password");
 
     if (typeof password !== "string" || password !== env.SITE_PASSWORD) {
-        const response = Response.redirect(
-            new URL("/login?error=1", request.url),
-            303
-        );
-        response.headers.set("Cache-Control", "no-store");
-        return response;
+        return new Response(null, {
+            status: 303,
+            headers: {
+                "Location": new URL("/login?error=1", request.url).toString(),
+                "Cache-Control": "no-store"
+            }
+        });
     }
 
     const maxAge = 7 * 24 * 60 * 60;

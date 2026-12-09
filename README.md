@@ -11,7 +11,7 @@ A responsive tribute website built with HTML, CSS and vanilla JavaScript.
 Live Server previews the static page only; it does not run the password login functions.
 
 ## Deploy the password-protected site
-1. Deploy this repository as a Cloudflare Pages project with the repository root as the project root and no build command.
+1. Deploy this repository as a Cloudflare Pages project with no framework, build command `exit 0`, and build output directory `.` (the repository root).
 2. In the Pages project settings, add `SITE_PASSWORD` and `SESSION_SECRET` as secrets for the Production environment. Use a unique random `SESSION_SECRET` with at least 32 characters; do not put real secret values in this repository.
 3. Configure a Cloudflare rate-limiting rule for `POST /api/login` to slow password guessing.
 4. Redeploy after setting the secrets. The `functions/` directory contains the login endpoint and access-control middleware.
