@@ -1,4 +1,4 @@
-# Dad — The Original Legend
+# Dad — My Therapist
 
 A responsive tribute website built with HTML, CSS and vanilla JavaScript.
 
