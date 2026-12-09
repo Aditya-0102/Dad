@@ -4,7 +4,11 @@ import { verifySession } from "./_session.js";
 export async function onRequest(context) {
     const path = new URL(context.request.url).pathname;
 
-    if (path === "/login.html" || (path === "/login" && context.request.method === "POST")) {
+    if (
+        path === "/login.html" ||
+        (path === "/login" && context.request.method === "GET") ||
+        (path === "/api/login" && context.request.method === "POST")
+    ) {
         return context.next();
     }
 

@@ -1,5 +1,5 @@
 
-import { createSession } from "./_session.js";
+import { createSession } from "../_session.js";
 
 export async function onRequestPost({ request, env }) {
     if (
@@ -16,7 +16,7 @@ export async function onRequestPost({ request, env }) {
 
     if (typeof password !== "string" || password !== env.SITE_PASSWORD) {
         const response = Response.redirect(
-            new URL("/login.html?error=1", request.url),
+            new URL("/login?error=1", request.url),
             303
         );
         response.headers.set("Cache-Control", "no-store");

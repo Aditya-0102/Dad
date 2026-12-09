@@ -13,7 +13,7 @@ Live Server previews the static page only; it does not run the password login fu
 ## Deploy the password-protected site
 1. Deploy this repository as a Cloudflare Pages project with the repository root as the project root and no build command.
 2. In the Pages project settings, add `SITE_PASSWORD` and `SESSION_SECRET` as secrets for the Production environment. Use a unique random `SESSION_SECRET` with at least 32 characters; do not put real secret values in this repository.
-3. Configure a Cloudflare rate-limiting rule for `POST /login` to slow password guessing.
+3. Configure a Cloudflare rate-limiting rule for `POST /api/login` to slow password guessing.
 4. Redeploy after setting the secrets. The `functions/` directory contains the login endpoint and access-control middleware.
 
 The existing GitHub Pages URL does not run these server-side functions and remains public. Share the Cloudflare Pages URL only after deploying and verifying the login there.
