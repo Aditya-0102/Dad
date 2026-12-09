@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Private Access</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f1eb;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            text-align: center;
+            width: min(300px, 75vw);
+            box-shadow: 0 5px 25px #0001;
+        }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            box-sizing: border-box;
+        }
+        button {
+            background: #222;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #error { color: #c00; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>A Little Surprise ☺️</h2>
+        <p>This page is just for you.</p>
+
+        <form action="/login" method="POST">
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+            <button type="submit">Sorry for the Delay Boss</button>
+        </form>
+
+        <p id="error" aria-live="polite"></p>
+    </div>
+
+    <script>
+        if (new URLSearchParams(location.search).has("error")) {
+            document.getElementById("error").textContent =
+                "Incorrect password. Try again.";
+        }
+    </script>
+</body>
+</html>
