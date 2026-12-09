@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101713">
+<title>Daddyyy — My Hero</title>
+<style>
+:root{--bg:#101713;--panel:#19231d;--cream:#f4efdf;--muted:#b7bba9;--gold:#e8b95b;--orange:#d97942;--line:rgba(244,239,223,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#f4efdf .6px,transparent .6px);background-size:8px 8px;z-index:-1}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:.13em;font-size:.8rem}.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:.86rem}.navlinks a:hover{color:var(--gold)}
+.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:75px 0 90px}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:800}
+h1{font-family:Georgia,serif;font-size:clamp(3.8rem,8vw,7.3rem);line-height:.9;letter-spacing:-.065em;margin:22px 0}
+h1 em{color:var(--gold);font-weight:400}.hero p{color:var(--muted);font-size:1.1rem;line-height:1.8;max-width:520px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}.btn{border:1px solid var(--gold);padding:13px 20px;border-radius:99px;font-weight:750;font-size:.84rem;transition:.25s;cursor:pointer;background:transparent;color:var(--cream)}.btn.primary{background:var(--gold);color:#17170f}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px #0005}
+.hero-photo{position:relative;max-width:440px;justify-self:center;width:100%;transform:rotate(2deg);animation:float 5s ease-in-out infinite}
+.hero-photo:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:8px}
+.hero-photo img{width:100%;height:550px;object-fit:cover;object-position:center 25%;border-radius:8px;position:relative;box-shadow:0 30px 70px #0008}
+.stamp{position:absolute;right:-25px;bottom:35px;background:var(--orange);color:#fff;padding:15px 19px;transform:rotate(-7deg);font-family:Georgia,serif;font-size:1.2rem;z-index:2}
+@keyframes float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:17px 0;color:var(--gold);white-space:nowrap;font-size:.78rem;letter-spacing:.18em;font-weight:800}.ticker div{display:inline-block;animation:marquee 28s linear infinite}@keyframes marquee{to{transform:translateX(-50%)}}
+section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}.section-head h2{font:clamp(2.5rem,5vw,4.2rem)/.98 Georgia,serif;letter-spacing:-.04em;margin:12px 0 0}.section-head p{color:var(--muted);max-width:360px;line-height:1.7;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:45px}.stat{background:var(--panel);padding:25px;border:1px solid var(--line);border-radius:8px}.stat strong{font:2.5rem Georgia;color:var(--gold);display:block}.stat span{color:var(--muted);font-size:.85rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.quote{font:clamp(1.8rem,3.5vw,3rem)/1.2 Georgia,serif}.quote span{color:var(--gold)}.about-copy{color:var(--muted);line-height:1.9}.funny{background:var(--gold);color:#1a1b13;padding:28px 30px;border-radius:8px;margin-top:25px;font-weight:750;line-height:1.6}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.tile{position:relative;overflow:hidden;border-radius:8px;background:var(--panel);border:1px solid var(--line);cursor:pointer;min-height:260px}.tile img{width:100%;height:340px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1);filter:saturate(.88)}.tile:hover img{transform:scale(1.06)}.tile:nth-child(3n+2){transform:translateY(28px)}.tile-info{position:absolute;bottom:0;left:0;right:0;padding:45px 18px 18px;background:linear-gradient(transparent,#080d0aee)}.tile-info b{display:block;font:1.3rem Georgia}.tile-info small{color:#d7d4c7;display:block;margin-top:6px}
+.lightbox{position:fixed;inset:0;background:#050806ed;display:none;align-items:center;justify-content:center;padding:25px;z-index:10}.lightbox.open{display:flex}.lightbox img{max-width:min(90vw,900px);max-height:82vh;object-fit:contain;border-radius:6px}.close{position:absolute;right:25px;top:18px;font-size:2rem;color:white;cursor:pointer;background:none;border:0}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.value{padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.value .num{color:var(--gold);font-size:.75rem;letter-spacing:.15em}.value h3{font:1.6rem Georgia;margin:17px 0 10px}.value p{color:var(--muted);line-height:1.7;font-size:.92rem}
+.poem-section{position:relative;text-align:center}.poem-card{max-width:760px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:48px 36px;box-shadow:0 24px 60px #0003}.poem-card .eyebrow{margin-bottom:24px}.poem-card p{font:clamp(1.25rem,2.5vw,1.75rem)/1.75 Georgia,serif;margin:0}.poem-card p span{display:block}.poem-card strong{display:block;margin-top:28px;color:var(--gold);font:600 1.05rem Georgia,serif}
+footer{border-top:1px solid var(--line);padding:40px 0 55px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.85rem}.footer-big{font:clamp(2rem,5vw,4rem) Georgia;color:var(--cream);margin:0 0 15px}.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:translateY(0)}
+#topBtn{position:fixed;bottom:22px;right:22px;border:0;border-radius:50%;width:45px;height:45px;background:var(--gold);font-size:1.2rem;cursor:pointer;display:none;z-index:4}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:45px;padding:65px 0}.hero-photo{max-width:360px}.hero-photo img{height:450px}.about-grid{grid-template-columns:1fr;gap:25px}.gallery{grid-template-columns:repeat(2,1fr)}.tile:nth-child(3n+2){transform:none}.values{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:18px}.navlinks{gap:13px;font-size:.75rem}}
+@media(max-width:500px){.wrap{width:min(100% - 28px,1120px)}nav{height:65px}.navlinks a:nth-child(2){display:none}h1{font-size:4.2rem}.gallery{grid-template-columns:1fr}.tile img{height:390px}.stats{gap:8px}.stat{padding:16px}.stat strong{font-size:1.8rem}section{padding:75px 0}footer{display:block}.hero-photo{max-width:310px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="logo" href="#">THE <span>LEGACY</span> EDITION</a><div class="navlinks"><a href="#story">His story</a><a href="#gallery">Gallery</a><a href="#legend">Dad Mode</a></div></nav>
+<main>
+<section class="hero">
+<div class="hero-copy reveal"><h1>To My Hero.<br><em>My Favourite</em><br> Person.</h1><p>My therapist, problem solver and trusted friend. A familiar voice for every worry, every laugh and every story worth sharing.</p><div class="actions"><a class="btn primary" href="#gallery">Short memories ↘</a><a class="btn" href="#story">A Small Story</a></div></div>
+<div class="hero-photo reveal"><img src="images/001.jpg" alt="Dad smiling"></div>
+</section>
+</main>
+</div>
+<div class="ticker"><div> ★ BUILT DIFFERENT &nbsp; ✦ FAMILY FIRST &nbsp; ★ COOL DAD ENERGY &nbsp; ✦ NEVER OFF DUTY &nbsp; ★ MIX EMOTIONS &nbsp; ✦ MY STRENGTH &nbsp; ★ MY EVERYTHING &nbsp; ✦ ALWAYS PROTECTIVE &nbsp;</div></div>
+<div class="wrap">
+<section id="story">
+<div class="section-head reveal"><div><div class="eyebrow">The man behind the sacrifices</div><h2>A little about<br>Dad.</h2></div><p>Some people make an impression. But you make every moment feel safe, familiar and worth remembering.</p></div>
+<div class="about-grid reveal"><div class="quote">“A hero doesn't always wear a cape. Sometimes he listens patiently and asks if you've <span>eaten?</span>.”</div><div><p class="about-copy">Always a steady presence, a familiar smile, and an album full of family moments, temple visits, celebrations and adventures. As my therapist, you have always made things lighter and difficult moments feel manageable.</p>
+    <div class="funny">A person of kind heart and endless patience. A person who guides with wisdom and compassion. A person who is both a mentor and a friend just like a banyan and the oak tree.</div></div></div>
+<div class="stats reveal"><div class="stat"><strong>12 Oct</strong><span>Dad's birthday</span></div><div class="stat"><strong>Problem solving</strong><span>His profession</span></div><div class="stat"><strong>Teasing</strong><span>A sign of love. </span></div></div>
+</section>
+<section id="gallery">
+<div class="section-head reveal"><div><div class="eyebrow">The photo archive</div><h2>Life, in little<br>masterpieces.</h2></div><p>A small collection of places, people, traditions and the moments in between.</p></div>
+<div class="gallery" id="galleryGrid">
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: The Main Character" data-src="images/IMG-20261208-WA0038.jpg"><img loading="lazy" src="images/IMG-20261208-WA0038.jpg" alt="The Main Character"><div class="tile-info"><b>The Main Character</b><small>A casual moment.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: The Friends and Fun" data-src="images/IMG-20261208-WA0013.jpg"><img loading="lazy" src="images/IMG-20261208-WA0013.jpg" alt="The Friends and Fun"><div class="tile-info"><b>The Friends and Fun</b><small>Good people, good traditions, better memories.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: Tradition in Every Frame" data-src="images/IMG-20261208-WA0019.jpg"><img loading="lazy" src="images/IMG-20261208-WA0019.jpg" alt="Tradition in Every Frame"><div class="tile-info"><b>Tradition in Every Frame</b><small>Keeping culture close and memories closer.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: The Presence" data-src="images/IMG-20261208-WA0022.jpg"><img loading="lazy" src="images/IMG-20261208-WA0022.jpg" alt="The Presence"><div class="tile-info"><b>The Presence</b><small>Showing up for the moments that matter.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: Temple Trails" data-src="images/IMG-20261208-WA0007.jpg"><img loading="lazy" src="images/IMG-20261208-WA0007.jpg" alt="Temple Trails"><div class="tile-info"><b>Temple Trails</b><small>Collecting blessings, memories, and a few steps.</small></div></article>
+
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: A Little Fresh Air" data-src="images/IMG-20261208-WA0014.jpg"><img loading="lazy" src="images/IMG-20261208-WA0014.jpg" alt="A Little Fresh Air"><div class="tile-info"><b>A Little Fresh Air</b><small>A view worth stopping for.</small></div></article>
+
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: Temple Moments" data-src="images/IMG-20261208-WA0027.jpg"><img loading="lazy" src="images/IMG-20261208-WA0027.jpg" alt="Temple Moments"><div class="tile-info"><b>Temple Moments</b><small>Some places speak straight to the soul.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: Festival Spirit" data-src="images/IMG-20261208-WA0020.jpg"><img loading="lazy" src="images/IMG-20261208-WA0020.jpg" alt="Festival Spirit"><div class="tile-info"><b>Festival Spirit</b><small>A little colour, a lot of joy.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: The Big Bull Energy" data-src="images/IMG-20261208-WA0024.jpg"><img loading="lazy" src="images/IMG-20261208-WA0024.jpg" alt="The Big Bull Energy"><div class="tile-info"><b>The Big Bull Energy</b><small>Calm confidence. Monumental presence.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: A Moment" data-src="images/IMG-20261208-WA0037.jpg"><img loading="lazy" src="images/IMG-20261208-WA0037.jpg" alt="A Moment"><div class="tile-info"><b>A Moment</b><small>Making memories with a larger-than-life backdrop.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: A Quiet Pause" data-src="images/IMG-20261208-WA0025.jpg"><img loading="lazy" src="images/IMG-20261208-WA0025.jpg" alt="A Quiet Pause"><div class="tile-info"><b>A Quiet Pause</b><small>Pause. Breathe. Begin again. .</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: Temple Architecture" data-src="images/IMG-20261208-WA0029.jpg"><img loading="lazy" src="images/IMG-20261208-WA0029.jpg" alt="Temple Architecture"><div class="tile-info"><b>Temple Architecture</b><small>A reminder that patience creates beautiful things.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: Classic Selfie" data-src="images/IMG-20261208-WA0009.jpg"><img loading="lazy" src="images/IMG-20261208-WA0009.jpg" alt="Classic Selfie"><div class="tile-info"><b>Classic Selfie</b><small>Proof that the camera roll has a favourite subject.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: A Sacred Landmark" data-src="images/IMG-20261208-WA0034.jpg"><img loading="lazy" src="images/IMG-20261208-WA0034.jpg" alt="A Sacred Landmark"><div class="tile-info"><b>A Sacred Landmark</b><small>Standing small beside something timeless.</small></div></article>
+<article class="tile reveal" tabindex="0" role="button" aria-label="Open photo: The Crew" data-src="images/IMG-20261208-WA0033.jpg"><img loading="lazy" src="images/IMG-20261208-WA0033.jpg" alt="The Crew"><div class="tile-info"><b>The Crew</b><small>Every great story needs a brilliant supporting cast.</small></div></article>
+</div>
+</section>
+<section id="legend">
+<div class="section-head reveal"><div><div class="eyebrow">A few undeniable facts</div><h2>Dad Mode:<br>confirmed.</h2></div><p>A very few things are certain in life. These are one of them.</p></div>
+<div class="values">
+<div class="value reveal"><div class="num">01 / WISDOM</div><h3>Advice, delivered daily.</h3><p>Whether requested or not, your guidance arrives right on schedule. Somehow, it is usually correct.</p></div>
+<div class="value reveal"><div class="num">02 / COURAGE</div><h3>Calm in the chaos.</h3><p>When plans go sideways, Your response is simple: think once again and plan, a practical solution, and “don't worry.”</p></div>
+<div class="value reveal"><div class="num">03 / COMEDY</div><h3>Your jokes are inevitable.</h3><p>The punchline on the perfect time. The confidence is never in doubt. Making everyone laugh 100%.</p></div>
+</div>
+</section>
+<section class="poem-section">
+<div class="poem-card reveal">
+<div class="eyebrow">A poem for my Dad</div>
+<p>
+<span>Like an Oak, you stand so tall,</span>
+<span>A sheltering strength through it all.</span>
+<span>Like a Banyan, your roots run deep,</span>
+<span>A thousand promises you silently keep.</span>
+<br>
+<span>Through every storm, you never bend,</span>
+<span>A father's love that knows no end.</span>
+<span>The Oak may rise, the Banyan may spread,</span>
+<span>But your love is the forest beneath my steps.</span>
+</p>
+<strong>For you, Appa — my roots, my strength, my forever shade. ❤️</strong>
+</div>
+</section>
+<section style="padding-top:15px;padding-bottom:100px;text-align:center" class="reveal">
+<div class="eyebrow">The important bit</div><p class="footer-big">Love you, Appa.</p><p style="color:var(--muted);line-height:1.8;max-width:560px;margin:0 auto">For every lesson, every laugh, every lift, every little thing you do without asking for credit — thank you. This little corner of the internet is yours.</p>
+</section>
+<footer><div><div class="logo">THE <span>LEGACY</span> EDITION</div><p>Made with love. <br>By Adi</p></div><div>© <span id="year"></span> · The Original Legend</div></footer>
+</div>
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog"><button class="close" aria-label="Close photo">×</button><img id="lightboxImg" alt="Expanded family memory"></div>
+<button id="topBtn" aria-label="Back to top">↑</button>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+const box=document.getElementById('lightbox'),big=document.getElementById('lightboxImg');
+function openPhoto(tile){big.src=tile.dataset.src;box.classList.add('open');document.body.style.overflow='hidden'}
+function closePhoto(){box.classList.remove('open');document.body.style.overflow='';big.removeAttribute('src')}
+document.querySelectorAll('.tile').forEach(tile=>{tile.addEventListener('click',()=>openPhoto(tile));tile.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPhoto(tile)}})});
+box.addEventListener('click',e=>{if(e.target===box||e.target.classList.contains('close'))closePhoto()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+const topBtn=document.getElementById('topBtn');window.addEventListener('scroll',()=>topBtn.style.display=window.scrollY>500?'block':'none');topBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body></html>
